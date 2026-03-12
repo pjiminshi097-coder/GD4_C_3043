@@ -1,20 +1,19 @@
-"use client";
-
+'use client';
 // Import React dan hook useState untuk mengelola state komponen
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 // Import komponen GameBoard dan ScoreBoard
-import GameBoard from "../components/GameBoard";
-import ScoreBoard from "../components/ScoreBoard";
+import GameBoard from '../components/GameBoard';
+import ScoreBoard from '../components/ScoreBoard';
 // Import react-icons
-import { GiCardJoker } from "react-icons/gi";
-import { FaAppleAlt, FaLemon, FaHeart, FaStar } from "react-icons/fa";
+import { GiCardJoker } from 'react-icons/gi';
+import { FaAppleAlt, FaLemon, FaHeart, FaStar } from 'react-icons/fa';
 
 // Daftar icon yang digunakan sebagai isi kartu (4 pasang = 8 kartu)
 const ICONS = [
-  { icon: FaAppleAlt, color: "#ef4444" },
-  { icon: FaLemon, color: "#eab308" },
-  { icon: FaHeart, color: "#ec4899" },
-  { icon: FaStar, color: "#f97316" },
+  { icon: FaAppleAlt, color: '#ef4444' },
+  { icon: FaLemon, color: '#eab308' },
+  { icon: FaHeart, color: '#ec4899' },
+  { icon: FaStar, color: '#f97316' },
 ];
 
 // Fungsi untuk mengacak urutan array menggunakan algoritma Fisher-Yates
@@ -61,16 +60,16 @@ export default function Home() {
     // Hanya cek jika sudah ada 2 kartu terbuka
     if (flippedCards.length === 2) {
       const [firstId, secondId] = flippedCards;
-      const firstCard = cards.find((c) => c.id === firstId);
-      const secondCard = cards.find((c) => c.id === secondId);
+      const firstCard = cards.find(c => c.id === firstId);
+      const secondCard = cards.find(c => c.id === secondId);
 
       // Tambah jumlah percobaan setiap kali 2 kartu dibuka
-      setMoves((prev) => prev + 1);
+      setMoves(prev => prev + 1);
 
       // Jika kedua kartu memiliki pairId yang sama, berarti cocok
       if (firstCard.pairId === secondCard.pairId) {
         // Tambahkan kedua kartu ke matchedCards
-        setMatchedCards((prev) => [...prev, firstId, secondId]);
+        setMatchedCards(prev => [...prev, firstId, secondId]);
         setFlippedCards([]);
       } else {
         // Jika tidak cocok, tutup kembali setelah 800ms
@@ -88,7 +87,7 @@ export default function Home() {
     // Hanya izinkan membalik jika kurang dari 2 kartu terbuka
     // dan kartu yang diklik bukan kartu yang sudah terbuka
     if (flippedCards.length < 2 && !flippedCards.includes(id)) {
-      setFlippedCards((prev) => [...prev, id]);
+      setFlippedCards(prev => [...prev, id]);
     }
   };
 

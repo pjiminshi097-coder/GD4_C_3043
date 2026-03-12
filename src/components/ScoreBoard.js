@@ -1,11 +1,5 @@
-import React from "react";
-import {
-  FaClock,
-  FaMousePointer,
-  FaCheck,
-  FaSyncAlt,
-  FaRedo,
-} from "react-icons/fa";
+import React from 'react';
+import { FaClock, FaMousePointer, FaCheck, FaSyncAlt, FaRedo } from 'react-icons/fa';
 
 // Komponen untuk menampilkan skor permainan dan tombol reset
 // props:
@@ -31,16 +25,14 @@ function ScoreBoard({ moves, matchedCount, totalPairs, onReset }) {
           <p className="text-sm text-indigo-200 flex items-center justify-center gap-1">
             <FaCheck className="text-indigo-300" /> Ditemukan
           </p>
-          <p className="text-2xl font-bold text-white">
-            {matchedCount}/{totalPairs}
-          </p>
+          <p className="text-2xl font-bold text-white">{matchedCount}/{totalPairs}</p>
         </div>
       </div>
 
       {/* Pesan selamat jika semua pasangan ditemukan */}
       {isGameComplete && (
         <p className="text-yellow-300 font-bold text-lg mb-2 animate-pulse">
-          Selamat! Kamu menang dalam {moves} percobaan!
+          🎉 Selamat! Kamu menang dalam {moves} percobaan!
         </p>
       )}
 
@@ -50,7 +42,7 @@ function ScoreBoard({ moves, matchedCount, totalPairs, onReset }) {
         className="px-6 py-2 bg-yellow-400 text-indigo-900 font-bold rounded-full hover:bg-yellow-300 transition-colors duration-200 shadow-lg flex items-center gap-2 mx-auto"
       >
         {isGameComplete ? <FaRedo /> : <FaSyncAlt />}
-        {isGameComplete ? "Main Lagi" : "Acak Ulang"}
+        {isGameComplete ? 'Main Lagi' : 'Acak Ulang'}
       </button>
     </div>
   );

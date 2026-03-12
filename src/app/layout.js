@@ -1,7 +1,8 @@
 // Import font Geist dan Geist Mono dari Google Fonts
 // Font ini digunakan sebagai font utama aplikasi
 import { Geist, Geist_Mono } from "next/font/google";
-// Import file css global yang berisi styling untuk seluruh aplikasi
+
+// Import file CSS global yang berisi styling untuk seluruh aplikasi
 import "./globals.css";
 
 // Inisialisasi font Geist Sans (untuk teks biasa)

@@ -1,5 +1,5 @@
-import React from "react";
-import Card from "./Card";
+import React from 'react';
+import Card from './Card';
 
 // Komponen untuk menampilkan grid kartu memori
 // props:
@@ -11,7 +11,7 @@ function GameBoard({ cards, flippedCards, matchedCards, onFlip }) {
   return (
     // Grid container 4 kolom untuk menampilkan kartu
     <div className="grid grid-cols-4 gap-4 justify-items-center">
-      {cards.map((card) => (
+      {cards.map(card => (
         // Render komponen Card untuk setiap kartu
         // isFlipped: cek apakah id kartu ada di array flippedCards
         // isMatched: cek apakah id kartu ada di array matchedCards
